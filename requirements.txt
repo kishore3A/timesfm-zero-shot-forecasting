@@ -1,0 +1,10 @@
+numpy
+pandas
+pyarrow
+matplotlib
+jupyter
+pytest
+PyYAML
+torch
+transformers
+accelerate

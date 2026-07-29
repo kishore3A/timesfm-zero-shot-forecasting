@@ -1,0 +1,10 @@
+services:
+  timesfm-phase1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: timesfm-phase1
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+  
