@@ -1,0 +1,28 @@
+version: "1.0"
+
+target_column: sales
+
+strategy:
+  primary: forward_fill
+  initial_missing_value: zero
+
+rules:
+  - name: causal_forward_fill
+    description: >
+      Missing historical observations are filled only with the latest value
+      already observed in the past.
+    uses_future_values: false
+
+  - name: leading_gap_handling
+    description: >
+      Missing values at the beginning of a series cannot be forward-filled,
+      so they are replaced with zero.
+    uses_future_values: false
+
+forbidden:
+  - backward_fill
+  - interpolation_using_future_observations
+
+reason:
+  Backward filling can copy future values into earlier timestamps and introduce
+  lookahead bias. Therefore it is not used in the forecasting input pipeline.
